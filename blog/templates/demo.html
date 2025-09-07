@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Template Demo</title>
+</head>
+<body>
+    <h1>Hello, {{ user|title }}!</h1>
+
+    <p>Current date and time: {{ current_time }}</p>
+    <p>Today's date: {{ date }}</p>
+
+    <h2>Message</h2>
+    <p>{{ message|upper }}</p>
+
+    <h2>Price</h2>
+    <p>Raw: {{ price }} | Formatted: {{ price|floatformat:2 }}</p>
+
+    <h2>Numbers</h2>
+    <ul>
+        {% for num in numbers %}
+            <li>{{ num }}{% if not forloop.last %},{% endif %}</li>
+        {% empty %}
+            <li>No numbers available.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Posts</h2>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <strong>{{ post.title|upper }}</strong> -
+                {{ post.content|truncatewords:10 }}
+                <br>
+                Tags:
+                {% for tag in post.tags %}
+                    <span>{{ tag|capfirst }}</span>{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <span>No tags</span>
+                {% endfor %}
+            </li>
+        {% empty %}
+            <li>No posts available.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Empty List Example</h2>
+    <ul>
+        {% for item in empty_list %}
+            <li>{{ item }}</li>
+        {% empty %}
+            <li>This list is empty.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Safe HTML Example</h2>
+    <div>{{ html_snippet|safe }}</div>
+
+    {% if is_admin %}
+        <p>Welcome, admin!</p>
+    {% else %}
+        <p>You are not an admin.</p>
+    {% endif %}
+</body>
+</html>
