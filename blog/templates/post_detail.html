@@ -26,8 +26,22 @@
     </nav>
 
     <div class="container">
+        {% if messages %}
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
         <div class="row">
             <div class="col-md-8 offset-md-2">
+                <!-- Blog Post -->
                 <article class="card mb-4">
                     <div class="card-body">
                         <h2 class="card-title">{{ post.title }}</h2>
@@ -38,7 +52,44 @@
                         </div>
                     </div>
                 </article>
-                <a href="{% url 'post_list' %}" class="btn btn-primary">← Back to posts</a>
+
+                <!-- Comments Section -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Comments ({{ comments.count }})</h4>
+                    </div>
+                    <div class="card-body">
+                        {% if comments %}
+                            {% for comment in comments %}
+                                <div class="border-bottom pb-3 mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">{{ comment.author }}</h6>
+                                        <small class="text-muted">{{ comment.created_at|date:"F j, Y \a\t g:i A" }}</small>
+                                    </div>
+                                    <p class="mb-0">{{ comment.content|linebreaks }}</p>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No comments yet. Be the first to comment!</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Add Comment Form -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Add a Comment</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="{% url 'add_comment' post.slug %}">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary">Submit Comment</button>
+                        </form>
+                    </div>
+                </div>
+
+                <a href="{% url 'post_list' %}" class="btn btn-secondary">← Back to posts</a>
             </div>
         </div>
     </div>
